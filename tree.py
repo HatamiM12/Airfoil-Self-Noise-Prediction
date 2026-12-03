@@ -19,3 +19,22 @@ def gain(parent, left, right):
     h_right = entropy(right[0] , right[1])
     weighted = (n_left / n_parent) * h_left + (n_right / n_parent) * h_right
     return h_parent - weighted
+
+def counts(labels):
+    pos = sum(labels)
+    neg = len(labels) - pos
+    return pos, neg
+
+def best_threshold(x, y):
+    values = sorted(set(x))
+    best_t = None
+    best_g = -1
+    for a, b in zip(values, values[1:]):
+        t = (a + b) / 2
+        left_y = [label for value, label in zip(x, y) if value <= t]
+        right_y = [label for value, label in zip(x, y) if value > t]
+        g = gain(counts(y), counts(left_y), counts(right_y))
+        if g > best_g:
+            best_g = g
+            best_t = t
+    return best_t, best_g
