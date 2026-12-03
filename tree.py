@@ -38,3 +38,18 @@ def best_threshold(x, y):
             best_g = g
             best_t = t
     return best_t, best_g
+
+
+def best_split(X, y):
+    best_i = None
+    best_t = None
+    best_g = -1
+    for i in range(len(X[0])):
+      col = [row[i] for row in X]    
+      t, g = best_threshold(col, y)
+      # TODO: if g is bigger than best_g, update best_i, best_t and best_g
+      if g > best_g:
+        best_g = g
+        best_i = i
+        best_t = t
+    return best_i, best_t, best_g
