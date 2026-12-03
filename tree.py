@@ -39,7 +39,6 @@ def best_threshold(x, y):
             best_t = t
     return best_t, best_g
 
-
 def best_split(X, y):
     best_i = None
     best_t = None
