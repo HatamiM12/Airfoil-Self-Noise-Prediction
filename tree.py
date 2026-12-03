@@ -52,3 +52,25 @@ def best_split(X, y):
         best_i = i
         best_t = t
     return best_i, best_t, best_g
+
+def split_data(X, y, i, t):
+    left_X  = [row for row in X if row[i] <= t]
+    left_y  = [label for row, label in zip(X, y) if row[i] <= t]
+    right_X = [row for row in X if row[i] > t]
+    right_y = [label for row, label in zip(X, y) if row[i] > t]
+    return left_X, left_y, right_X, right_y
+
+def build(X, y, depth, max_depth):
+    # stop: all labels equal, or the tree is deep enough
+    if len(set(y)) == 1 or depth == max_depth:
+        return  {"label":  max(set(y), key=y.count)}
+    i, t, g = best_split(X, y)
+    if g <= 0:
+        return {"label": max(set(y), key=y.count)}
+    left_X, left_y, right_X, right_y = split_data(X, y, i, t)
+    return {
+        "feature": i,
+        "threshold": t,
+        "left": build(left_X, left_y, depth + 1, max_depth),  
+        "right": build(right_X, right_y, depth + 1, max_depth),  
+    }
