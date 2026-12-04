@@ -74,3 +74,15 @@ def build(X, y, depth, max_depth):
         "left": build(left_X, left_y, depth + 1, max_depth),  
         "right": build(right_X, right_y, depth + 1, max_depth),  
     }
+
+def predict_one(node, row):
+    if "label" in node:
+        return node["label"]
+    if row[node["feature"]] <= node["threshold"]:
+        return predict_one(node["left"], row)
+    else:
+        return predict_one(node["right"], row)
+
+def predict(node, X):
+    return [predict_one(node, row) for row in X]
+
