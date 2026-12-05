@@ -100,3 +100,23 @@ def train_forest(X, y, n_trees, max_depth):
         tree = build(X_boot, y_boot, 0, max_depth)
         forest.append((tree, oob))
     return forest
+
+def forest_predict_one(forest, row):
+    votes = [predict_one(tree, row) for tree, oob in forest]
+    return max(set(votes), key=votes.count)
+
+def forest_predict(forest, X):
+    return [forest_predict_one(forest, row) for row in X]
+
+def oob_score(forest, X, y):
+    correct = 0
+    counted = 0
+    for i in range(len(X)):
+        votes = [predict_one(tree, X[i]) for tree, oob in forest if i in oob]
+        if len(votes) == 0:
+            continue                      # this row was in every tree's sample
+        pred = max(set(votes), key= votes.count)
+        counted += 1
+        if pred == y[i]:
+          correct += 1
+    return correct / counted
