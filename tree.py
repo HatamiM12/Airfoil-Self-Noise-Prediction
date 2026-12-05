@@ -1,4 +1,5 @@
 import math
+import random
 
 def entropy(pos, neg):
     total = pos + neg
@@ -120,3 +121,6 @@ def oob_score(forest, X, y):
         if pred == y[i]:
           correct += 1
     return correct / counted
+
+def accuracy(pred, true):
+    return sum(1 for p, t in zip(pred, true) if p == t) / len(true)
