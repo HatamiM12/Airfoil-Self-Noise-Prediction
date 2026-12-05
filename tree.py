@@ -86,3 +86,17 @@ def predict_one(node, row):
 def predict(node, X):
     return [predict_one(node, row) for row in X]
 
+def bootstrap_indices(n):
+  indices = [random.randrange(n) for _ in range(n)]
+  oob = [i for i in range(n) if i not in indices]
+  return indices, oob
+
+def train_forest(X, y, n_trees, max_depth):
+    forest = []
+    for _ in range(n_trees):
+        indices, oob = bootstrap_indices(len(X))
+        X_boot = [X[i] for i in indices]
+        y_boot = [y[i] for i in indices]
+        tree = build(X_boot, y_boot, 0, max_depth)
+        forest.append((tree, oob))
+    return forest
