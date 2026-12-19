@@ -47,7 +47,6 @@ def best_split(X, y):
     for i in range(len(X[0])):
       col = [row[i] for row in X]    
       t, g = best_threshold(col, y)
-      # TODO: if g is bigger than best_g, update best_i, best_t and best_g
       if g > best_g:
         best_g = g
         best_i = i
